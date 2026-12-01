@@ -1,3 +1,13 @@
+## 1.5.2 (2026-12-01)
+
+### New
+
+- `get_transactions`（按标的/条件查询重载）末位新增 `since_date` / `to_date`（`yyyyMMdd`）日期过滤参数。
+
+### Deprecated
+
+- `get_transactions` 的 `start_time` / `end_time` 标记为废弃，后续版本将删除，请改用 `since_date` / `to_date`。
+
 ## 1.5.1 (2026-11-18)
 
 ### New
