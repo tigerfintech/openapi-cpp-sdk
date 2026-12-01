@@ -175,10 +175,12 @@ namespace TIGER_API {
 
         Order get_order(unsigned long long id, bool is_brief=false);
         value get_transactions(utility::string_t account, long long order_id);
+        // start_time/end_time are deprecated and will be removed in a future version; use since_date/to_date (yyyyMMdd) instead
         value get_transactions(utility::string_t account, utility::string_t symbol, utility::string_t sec_type = U(""),
                                long start_time = -1, time_t end_time = -1,
                                int limit = 100, utility::string_t expiry = U(""), utility::string_t strike = U(""), utility::string_t right = U(""),
-                               long long order_id = 0);
+                               long long order_id = 0,
+                               utility::string_t since_date = U(""), utility::string_t to_date = U(""));
 
         value cancel_order(unsigned long long id);
         value place_order(value &order);
