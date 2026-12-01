@@ -8,6 +8,22 @@
 
 - `get_transactions` 的 `start_time` / `end_time` 标记为废弃，后续版本将删除，请改用 `since_date` / `to_date`。
 
+## 1.5.1 (2026-11-18)
+
+### New
+
+- 合约查询新增订单能力信息，可查看支持的订单类型、订单有效期和交易时段组合。
+
+## 1.5.0 (2026-11-11)
+### New
+- 美股期权快照和期权链子项新增累计成交量、累计成交额及 GTH/CURB 延长时段行情。
+- Protobuf 期权回调通过既有字段提供 GTH/CURB 价格和当前时段成交量、成交额，以 PreMarket/AfterHours 标识时段，累计量额独立返回。移除未发布的嵌套推送对象，HTTP 快照及期权链中的对应对象保留。
+- 期权分钟 K 线查询支持通过可选参数 with_hour_trading 包含 GTH/CURB 数据；原有调用继续使用服务端默认行为。
+- 新增资讯查询客户端 `NewsClient`：`get_stock_news` 按单只标的查询股票新闻，支持页码分页；`get_market_news` 查询市场要闻，支持 `last_id` 游标分页。
+
+### Fixed
+- Date-to-timestamp conversion returns `0` on parse/conversion failure, defaults an empty timezone to `US/Eastern`, restores the previous `TZ` state and uses the Windows-specific timezone APIs where applicable.
+
 ## 1.4.0 (2026-09-22)
 ### New
 - 资产与持仓支持指定行情口径 `AssetQuoteType`（`ETH` / `RTH` / `OVERNIGHT`），用于夜盘时段按夜盘价估值。仅美股有夜盘时段。
@@ -23,12 +39,15 @@
 ### New
 - HTTP K-line and current-timeline requests support cryptocurrency symbols through `SecType::CC`; K-line pagination propagates `sec_type`, and typed `KlineItem` results expose fractional `volume_decimal` parsed from `volumeDecimal`. Existing overloads remain available and omit `sec_type` as before.
 - `get_option_chain` response adds `markPrice`, `preMarkPrice`, `markTimestamp`, `midPrice`, `preMidPrice`, `midTimestamp` fields
+- `get_option_chain` accepts optional `return_greek_value` to request Greeks in the response.
 
 ### Breaking
 - ABI change: adding `KlineItem::volume_decimal` changes the exported structure layout. Rebuild applications and libraries against the updated SDK.
 - `TradingSession::OverNight` and overnight-session support for `get_kline`, `get_quote_depth`, and the existing enum overload of `get_trade_tick`
 ### Fixed
 - `get_quote_overnight` now uses its required API version 1.0
+- `get_option_chain` forwards `option_filter` so Greeks, implied-volatility and open-interest filters take effect.
+- String option expiry dates are parsed in the market timezone (default `US/Eastern`) instead of the host timezone, including identifier-based option queries.
 
 ## 1.3.0 (2026-07-24)
 ### New
