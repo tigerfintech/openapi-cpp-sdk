@@ -8,11 +8,16 @@
 
 - `get_transactions` 的 `start_time` / `end_time` 标记为废弃，后续版本将删除，请改用 `since_date` / `to_date`。
 
-## 1.5.1 (2026-11-18)
+## 1.5.1 (2026-11-26)
 
 ### New
 
 - 合约查询新增订单能力信息，可查看支持的订单类型、订单有效期和交易时段组合。
+- `Order.trading_session_type` 支持综合/模拟账号交易时段字符串参数，下单与 preview 可传 `PRE_RTH`、`RTH_POST`；未设置时不发送该字段，订单响应保留交易时段。
+
+### Breaking
+
+- `Order` 新增成员改变了二进制布局；使用本版本时需重新编译 SDK 和调用方应用。
 
 ## 1.5.0 (2026-11-11)
 ### New
