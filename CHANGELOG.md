@@ -1,3 +1,13 @@
+## Unreleased
+
+### New
+
+- `get_transactions`（按标的/条件查询重载）末位新增 `since_date` / `to_date`（`yyyyMMdd`）日期过滤参数。
+
+### Deprecated
+
+- `get_transactions` 的 `start_time` / `end_time` 标记为废弃，后续版本将删除，请改用 `since_date` / `to_date`。
+
 ## 1.4.0 (2026-09-22)
 ### New
 - 资产与持仓支持指定行情口径 `AssetQuoteType`（`ETH` / `RTH` / `OVERNIGHT`），用于夜盘时段按夜盘价估值。仅美股有夜盘时段。
