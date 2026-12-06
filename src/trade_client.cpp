@@ -393,7 +393,8 @@ namespace TIGER_API {
     value TradeClient::get_transactions(utility::string_t account, utility::string_t symbol, utility::string_t sec_type,
                                         long start_time, time_t end_time,
                                         int limit, utility::string_t expiry, utility::string_t strike, utility::string_t right,
-                                        long long order_id) {
+                                        long long order_id,
+                                        utility::string_t since_date, utility::string_t to_date) {
         value obj = value::object(true);
         obj[P_ACCOUNT] = get_account_param(account);
         set_secret_key(obj);
@@ -420,6 +421,12 @@ namespace TIGER_API {
         }
         if (end_time != 0) {
             obj[U("end_time")] = value::number(static_cast<int64_t>(end_time));
+        }
+        if (!since_date.empty()) {
+            obj[U("since_date")] = value::string(since_date);
+        }
+        if (!to_date.empty()) {
+            obj[U("to_date")] = value::string(to_date);
         }
         if (limit != 0) {
             obj[U("limit")] = value::number(static_cast<int64_t>(limit));

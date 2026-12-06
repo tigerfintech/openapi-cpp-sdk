@@ -3,21 +3,27 @@
 ### New
 
 - 股票实时行情的原始 JSON 和类型化结果支持通过 `include_overnight` 获取美股夜盘快照；不传时沿用原有行为。
+- 综合/模拟账号下单及订单预览支持设置 `Order.trading_session_type`，可使用 `PRE_RTH`、`RTH_POST`；订单响应保留交易时段。
 
 ### Breaking
 
-- `RealtimeQuote` 新增夜盘快照成员改变了二进制布局；使用类型化行情结果的应用需重新编译 SDK 和调用方。
+- `RealtimeQuote` 与 `Order` 新增成员改变了二进制布局；使用本版本时需重新编译 SDK 和调用方。
 
-## 1.5.1 (2026-11-26)
+## 1.5.2 (2026-12-01)
+
+### New
+
+- `get_transactions`（按标的/条件查询重载）末位新增 `since_date` / `to_date`（`yyyyMMdd`）日期过滤参数。
+
+### Deprecated
+
+- `get_transactions` 的 `start_time` / `end_time` 标记为废弃，后续版本将删除，请改用 `since_date` / `to_date`。
+
+## 1.5.1 (2026-11-18)
 
 ### New
 
 - 合约查询新增订单能力信息，可查看支持的订单类型、订单有效期和交易时段组合。
-- `Order.trading_session_type` 支持综合/模拟账号交易时段字符串参数，下单与 preview 可传 `PRE_RTH`、`RTH_POST`；未设置时不发送该字段，订单响应保留交易时段。
-
-### Breaking
-
-- `Order` 新增成员改变了二进制布局；使用本版本时需重新编译 SDK 和调用方应用。
 
 ## 1.5.0 (2026-11-11)
 ### New
