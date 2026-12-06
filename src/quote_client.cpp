@@ -242,6 +242,20 @@ namespace TIGER_API {
         return post(QUOTE_REAL_TIME, obj);
     }
 
+    value QuoteClient::get_quote_real_time_value(const value &symbols, bool include_overnight) {
+        return get_quote_real_time_value(symbols, SecType::ALL, include_overnight);
+    }
+
+    value QuoteClient::get_quote_real_time_value(const value &symbols, SecType sec_type, bool include_overnight) {
+        value obj = value::object(true);
+        obj[P_SYMBOLS] = symbols;
+        if (sec_type != SecType::ALL) {
+            obj[P_SEC_TYPE] = value::string(enum_to_str(sec_type));
+        }
+        obj[U("include_overnight")] = value::boolean(include_overnight);
+        return post(QUOTE_REAL_TIME, obj);
+    }
+
     vector<RealtimeQuote> QuoteClient::get_quote_real_time(const value &symbols) {
         return get_quote_real_time(symbols, SecType::ALL);
     }
@@ -255,6 +269,21 @@ namespace TIGER_API {
             realtime_quote.from_json(item);
             quotes.push_back(realtime_quote);
 
+        }
+        return quotes;
+    }
+
+    vector<RealtimeQuote> QuoteClient::get_quote_real_time(const value &symbols, bool include_overnight) {
+        return get_quote_real_time(symbols, SecType::ALL, include_overnight);
+    }
+
+    vector<RealtimeQuote> QuoteClient::get_quote_real_time(const value &symbols, SecType sec_type, bool include_overnight) {
+        value result = get_quote_real_time_value(symbols, sec_type, include_overnight);
+        vector<RealtimeQuote> quotes;
+        for (const auto &item : result.as_array()) {
+            RealtimeQuote quote;
+            quote.from_json(item);
+            quotes.push_back(quote);
         }
         return quotes;
     }

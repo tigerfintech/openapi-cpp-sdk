@@ -332,7 +332,7 @@ public:
         symbols[0] = value::string(U("AAPL"));
         symbols[1] = value::string(U("JD"));
         auto result = quote_client->get_quote_real_time_value(symbols);
-        vector<RealtimeQuote> result1 = quote_client->get_quote_real_time(symbols);
+        vector<RealtimeQuote> result1 = quote_client->get_quote_real_time(symbols, true);
         ucout << U("result: ") << result.at(0).serialize() << endl;
     }
 

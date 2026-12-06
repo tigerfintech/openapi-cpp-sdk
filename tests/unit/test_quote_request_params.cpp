@@ -81,6 +81,19 @@ value one_symbol() {
 
 } // namespace
 
+TEST_F(QuoteRequestCaptureTest, RealTimeQuoteOvernightFlagIsOptional) {
+    auto client = make_client();
+    EXPECT_THROW(client->get_quote_real_time_value(one_symbol()), std::runtime_error);
+    EXPECT_FALSE(biz_content().has_field(U("include_overnight")));
+
+    EXPECT_THROW(client->get_quote_real_time_value(one_symbol(), SecType::STK, false), std::runtime_error);
+    EXPECT_FALSE(biz_content().at(U("include_overnight")).as_bool());
+    EXPECT_EQ(biz_content().at(P_SEC_TYPE).as_string(), U("STK"));
+
+    EXPECT_THROW(client->get_quote_real_time_value(one_symbol(), true), std::runtime_error);
+    EXPECT_TRUE(biz_content().at(U("include_overnight")).as_bool());
+}
+
 // ── get_kline wire keys ───────────────────────────────────────────────────────
 
 TEST_F(QuoteRequestCaptureTest, GetKlineSendsV2EnvelopeAndSession) {

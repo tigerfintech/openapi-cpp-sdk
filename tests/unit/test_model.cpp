@@ -6,6 +6,33 @@
 
 using namespace TIGER_API;
 
+TEST(ModelTest, RealtimeQuote_OptionalOvernightSnapshot) {
+    web::json::value j = web::json::value::object(true);
+    j[U("symbol")] = web::json::value::string(U("AAPL"));
+    j[U("bidPrice")] = web::json::value::number(150.0);
+    j[U("overnightTrading")] = web::json::value::object(true);
+    j[U("overnightTrading")][U("latestPrice")] = web::json::value::number(152.5);
+    j[U("overnightTrading")][U("volume")] = web::json::value::number(0);
+    j[U("overnightTrading")][U("tradingStatus")] = web::json::value::number(5);
+
+    RealtimeQuote quote;
+    quote.from_json(j);
+    ASSERT_TRUE(quote.overnight_trading);
+    ASSERT_TRUE(quote.overnight_trading->latest_price);
+    EXPECT_DOUBLE_EQ(*quote.overnight_trading->latest_price, 152.5);
+    ASSERT_TRUE(quote.overnight_trading->volume);
+    EXPECT_EQ(*quote.overnight_trading->volume, 0);
+    EXPECT_EQ(*quote.overnight_trading->trading_status, 5);
+    EXPECT_DOUBLE_EQ(quote.bid_price, 150.0);
+
+    j[U("overnightTrading")] = web::json::value::null();
+    quote.from_json(j);
+    EXPECT_FALSE(quote.overnight_trading);
+    RealtimeQuote without;
+    without.from_json(j);
+    EXPECT_FALSE(without.overnight_trading);
+}
+
 TEST(ModelTest, KlineItem_ParsesDecimalVolume) {
     web::json::value j = web::json::value::object(true);
     j[U("volume")] = web::json::value::number(12);

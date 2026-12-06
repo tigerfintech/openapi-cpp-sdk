@@ -735,6 +735,31 @@ namespace TIGER_API {
         }
     };
 
+    class OPENAPI_EXPORT OvernightTrading {
+    public:
+        boost::optional<double> latest_price;
+        boost::optional<double> pre_close;
+        boost::optional<long long> volume;
+        boost::optional<double> amount;
+        boost::optional<double> change;
+        boost::optional<double> change_rate;
+        boost::optional<double> amplitude;
+        boost::optional<long long> timestamp;
+        boost::optional<int> trading_status;
+
+        void from_json(const web::json::value &j) {
+            if (j.has_field(U("latestPrice")) && !j.at(U("latestPrice")).is_null()) latest_price = j.at(U("latestPrice")).as_double();
+            if (j.has_field(U("preClose")) && !j.at(U("preClose")).is_null()) pre_close = j.at(U("preClose")).as_double();
+            if (j.has_field(U("volume")) && !j.at(U("volume")).is_null()) volume = j.at(U("volume")).as_number().to_int64();
+            if (j.has_field(U("amount")) && !j.at(U("amount")).is_null()) amount = j.at(U("amount")).as_double();
+            if (j.has_field(U("change")) && !j.at(U("change")).is_null()) change = j.at(U("change")).as_double();
+            if (j.has_field(U("changeRate")) && !j.at(U("changeRate")).is_null()) change_rate = j.at(U("changeRate")).as_double();
+            if (j.has_field(U("amplitude")) && !j.at(U("amplitude")).is_null()) amplitude = j.at(U("amplitude")).as_double();
+            if (j.has_field(U("timestamp")) && !j.at(U("timestamp")).is_null()) timestamp = j.at(U("timestamp")).as_number().to_int64();
+            if (j.has_field(U("tradingStatus")) && !j.at(U("tradingStatus")).is_null()) trading_status = j.at(U("tradingStatus")).as_integer();
+        }
+    };
+
     class OPENAPI_EXPORT RealtimeQuote {
     public:
         double open = 0;
@@ -754,6 +779,7 @@ namespace TIGER_API {
         long long latest_size = 0;
         utility::string_t status;
         utility::string_t symbol;
+        boost::optional<OvernightTrading> overnight_trading;
 
         utility::string_t contract_code;
         long long open_interest = 0;
@@ -812,6 +838,12 @@ namespace TIGER_API {
 
             if (j.has_field(U("symbol")))
                 symbol = j.at(U("symbol")).as_string();
+
+            overnight_trading = boost::none;
+            if (j.has_field(U("overnightTrading")) && !j.at(U("overnightTrading")).is_null()) {
+                overnight_trading = OvernightTrading();
+                overnight_trading->from_json(j.at(U("overnightTrading")));
+            }
 
             if (j.has_field(U("contractCode")))
                 contract_code = j.at(U("contractCode")).as_string();
