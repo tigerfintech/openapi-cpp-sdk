@@ -370,9 +370,11 @@ TEST(ModelTest, Order_ToString) {
     o.status = U("Filled");
     o.total_quantity = 100;
     o.limit_price = 175.5;
+    o.trading_session_type = U("PRE_RTH");
     utility::string_t s = o.to_string();
     EXPECT_FALSE(s.empty());
     EXPECT_NE(s.find(U("123")), utility::string_t::npos);
+    EXPECT_NE(s.find(U("PRE_RTH")), utility::string_t::npos);
 }
 
 TEST(ModelTest, Order_AddAlgoParam_EmptyTagIgnored) {

@@ -238,7 +238,8 @@ namespace TIGER_API {
             utility::stringstream_t ss;
             ss << U("Order(id=") << this->id << U(" status=") << this->status << U(" total_quantity: ")
                << this->total_quantity
-               << U(" limit_price: ") << this->limit_price << ")" << endl;
+               << U(" limit_price: ") << this->limit_price
+               << U(" trading_session_type: ") << this->trading_session_type << ")" << endl;
             return ss.str();
         };
 
